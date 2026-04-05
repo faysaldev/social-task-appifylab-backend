@@ -1,10 +1,9 @@
 import { Router } from "express";
 import postController from "./post.controller";
 import { authMiddleware } from "../../middlewares/auth.middleware";
-import localUpload from "../../middlewares/fileUpload.middleware";
+import { cloudinaryUpload } from "../../middlewares/fileUpload.middleware";
 
 const router = Router();
-const UPLOAD_DIR = "./public/uploads/posts";
 
 // Get feed (paginated)
 router.get("/feed", authMiddleware, postController.getFeed);
@@ -19,7 +18,7 @@ router.get("/user/:userId", authMiddleware, postController.getUserPosts);
 router.post(
   "/",
   authMiddleware,
-  localUpload(UPLOAD_DIR).single("image"),
+  cloudinaryUpload.single("image"),
   postController.createPost
 );
 

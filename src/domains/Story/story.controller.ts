@@ -5,7 +5,6 @@ import httpStatus from "http-status";
 import { response } from "../../lib/response";
 import { ProtectedRequest } from "../../types/protected-request";
 import { uploadToCloudinary } from "../../config/cloudinary";
-import fs from "fs";
 
 const createStory = async (req: ProtectedRequest, res: Response) => {
   try {
@@ -14,10 +13,9 @@ const createStory = async (req: ProtectedRequest, res: Response) => {
     }
 
     const result = await uploadToCloudinary(
-      req.file.path,
+      req.file.buffer,
       "social/stories"
     );
-    fs.unlinkSync(req.file.path);
 
     const story = await storyService.createStory(
       req.user!._id,

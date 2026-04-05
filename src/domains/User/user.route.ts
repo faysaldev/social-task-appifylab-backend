@@ -1,12 +1,11 @@
 import { Router } from "express";
 import userController from "./user.controller";
 import { authMiddleware } from "../../middlewares/auth.middleware";
-import localUpload from "../../middlewares/fileUpload.middleware";
+import { cloudinaryUpload } from "../../middlewares/fileUpload.middleware";
 import validate from "../../middlewares/validation.middleware";
 import userValidator from "./user.validation";
 
 const router = Router();
-const UPLOAD_DIR = "./public/uploads/users";
 
 // Get own profile
 router.get("/profile", authMiddleware, userController.getProfile);
@@ -32,7 +31,7 @@ router.patch(
 router.patch(
   "/profile-picture",
   authMiddleware,
-  localUpload(UPLOAD_DIR).single("image"),
+  cloudinaryUpload.single("image"),
   userController.updateProfilePicture
 );
 
@@ -40,7 +39,7 @@ router.patch(
 router.patch(
   "/cover-picture",
   authMiddleware,
-  localUpload(UPLOAD_DIR).single("image"),
+  cloudinaryUpload.single("image"),
   userController.updateCoverPicture
 );
 

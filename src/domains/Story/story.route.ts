@@ -1,10 +1,9 @@
 import { Router } from "express";
 import storyController from "./story.controller";
 import { authMiddleware } from "../../middlewares/auth.middleware";
-import localUpload from "../../middlewares/fileUpload.middleware";
+import { cloudinaryUpload } from "../../middlewares/fileUpload.middleware";
 
 const router = Router();
-const UPLOAD_DIR = "./public/uploads/stories";
 
 // Get stories feed (own + friends' stories)
 router.get("/feed", authMiddleware, storyController.getStoriesFeed);
@@ -23,7 +22,7 @@ router.get(
 router.post(
   "/",
   authMiddleware,
-  localUpload(UPLOAD_DIR).single("image"),
+  cloudinaryUpload.single("image"),
   storyController.createStory
 );
 

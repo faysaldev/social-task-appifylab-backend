@@ -5,7 +5,6 @@ import httpStatus from "http-status";
 import { response } from "../../lib/response";
 import { ProtectedRequest } from "../../types/protected-request";
 import { uploadToCloudinary } from "../../config/cloudinary";
-import fs from "fs";
 
 const createPost = async (req: ProtectedRequest, res: Response) => {
   try {
@@ -14,11 +13,10 @@ const createPost = async (req: ProtectedRequest, res: Response) => {
 
     if (req.file) {
       const result = await uploadToCloudinary(
-        req.file.path,
+        req.file.buffer,
         "social/posts"
       );
       image = result.url;
-      fs.unlinkSync(req.file.path);
     }
 
     if (!text && !image) {

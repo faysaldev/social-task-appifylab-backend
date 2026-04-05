@@ -5,7 +5,6 @@ import httpStatus from "http-status";
 import { response } from "../../lib/response";
 import { ProtectedRequest } from "../../types/protected-request";
 import { uploadToCloudinary } from "../../config/cloudinary";
-import fs from "fs";
 
 const getProfile = async (req: ProtectedRequest, res: Response) => {
   try {
@@ -71,12 +70,9 @@ const updateProfilePicture = async (
     }
 
     const result = await uploadToCloudinary(
-      req.file.path,
+      req.file.buffer,
       "social/profile-pictures"
     );
-
-    // Clean up local file
-    fs.unlinkSync(req.file.path);
 
     const user = await userService.updateProfilePicture(
       req.user!._id,
@@ -106,12 +102,9 @@ const updateCoverPicture = async (
     }
 
     const result = await uploadToCloudinary(
-      req.file.path,
+      req.file.buffer,
       "social/cover-pictures"
     );
-
-    // Clean up local file
-    fs.unlinkSync(req.file.path);
 
     const user = await userService.updateCoverPicture(
       req.user!._id,

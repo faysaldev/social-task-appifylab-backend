@@ -11,15 +11,26 @@ cloudinary.config({
   api_secret: CLOUDINARY_API_SECRET,
 });
 
-export const uploadToCloudinary = async (
-  filePath: string,
+/**
+ * Upload a buffer (from multer memory storage) directly to Cloudinary.
+ * No local file is written to disk.
+ */
+export const uploadToCloudinary = (
+  fileBuffer: Buffer,
   folder: string
 ): Promise<{ url: string; publicId: string }> => {
-  const result = await cloudinary.uploader.upload(filePath, {
-    folder,
-    resource_type: "image",
+  return new Promise((resolve, reject) => {
+    const stream = cloudinary.uploader.upload_stream(
+      { folder, resource_type: "image" },
+      (error, result) => {
+        if (error || !result) {
+          return reject(error || new Error("Cloudinary upload failed"));
+        }
+        resolve({ url: result.secure_url, publicId: result.public_id });
+      }
+    );
+    stream.end(fileBuffer);
   });
-  return { url: result.secure_url, publicId: result.public_id };
 };
 
 export const deleteFromCloudinary = async (publicId: string): Promise<void> => {
