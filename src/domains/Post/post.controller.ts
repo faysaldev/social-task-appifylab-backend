@@ -8,7 +8,7 @@ import { uploadToCloudinary } from "../../config/cloudinary";
 
 const createPost = async (req: ProtectedRequest, res: Response) => {
   try {
-    const { text, visibility } = req.body;
+    const { text, visibility } = req.body || {};
     let image = "";
 
     if (req.file) {
@@ -159,7 +159,7 @@ const sharePost = async (req: ProtectedRequest, res: Response) => {
     const post = await postService.sharePost(
       req.params.postId,
       req.user!._id,
-      req.body.text
+      req.body?.text
     );
     res.status(httpStatus.CREATED).json(
       response({
